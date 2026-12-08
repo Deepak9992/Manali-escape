@@ -94,6 +94,9 @@
   /* Destination grid */
   .dest-grid { grid-template-columns: 1fr !important; }
   .dest-card.large { grid-column: span 1 !important; }
+  .dest-card.tall { grid-row: auto !important; }
+  .dest-card.tall .dest-img-wrap { position: relative !important; height: 260px !important; }
+  .dest-card.tall .dest-info h3 { font-size: 1.4rem !important; }
 
   /* Experience grid */
   .exp-grid { grid-template-columns: repeat(2, 1fr) !important; }
