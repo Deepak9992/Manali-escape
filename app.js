@@ -30,10 +30,7 @@ app.get('/ads.txt', (req, res) => {
 });
 
 
-app.get('/blog/solang-valley', (req, res) => {
-    res.sendFile(path.join(__dirname, 'views', 'solang-valley.html'));
-
-});app.get('/articles/rohtang-pass-2026', (req, res) => {
+app.get('/articles/rohtang-pass-2026', (req, res) => {
   res.sendFile(path.join(__dirname, 'views/articles/rohtang-pass-2026.html'));
 
 });

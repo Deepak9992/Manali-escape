@@ -1,5 +1,5 @@
 const path = require('path');
-const { notifyBooking } = require('../services/notificationService');
+const { sendContactEmail } = require('../services/notificationService');
 
 const index = (req, res) => {
   res.sendFile(path.join(__dirname, '../views/contact.html'));
@@ -7,53 +7,83 @@ const index = (req, res) => {
 
 // POST /contact
 const submit = async (req, res) => {
-  const { name, email, message, interest } = req.body;
+  const name = String(req.body.name || '').trim();
+  const email = String(req.body.email || '').trim();
+  const interest = String(req.body.interest || 'General Enquiry').trim();
+  const message = String(req.body.message || '').trim();
 
   if (!name || !email || !message) {
-    return res.status(400).json({ success: false, message: 'All fields are required.' });
+    return res.status(400).json({
+      success: false,
+      message: 'Please fill in your name, email address and message.'
+    });
   }
 
-  console.log(`Contact form from ${name} <${email}>: ${message}`);
+  if (name.length > 120 || email.length > 254 ||
+      interest.length > 150 || message.length > 10000) {
+    return res.status(400).json({
+      success: false,
+      message: 'One or more fields are too long.'
+    });
+  }
 
-  // Send WhatsApp notification to admin
-  const fakeBooking = {
-    id: 'CONTACT-' + Date.now(),
-    name, email,
-    phone: null,
-    destination: interest || 'General Enquiry',
-    startDate: '—', endDate: '—',
-    travelers: 1,
-    tripType: 'enquiry',
-    budget: '—',
-    createdAt: new Date().toISOString(),
-    _isContact: true,
-    _message: message
-  };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Please enter a valid email address.'
+    });
+  }
 
-  // Fire WhatsApp to admin (non-blocking)
   try {
-    const twilio = require('twilio');
-    const sid   = process.env.TWILIO_ACCOUNT_SID;
-    const token = process.env.TWILIO_AUTH_TOKEN;
-    if (sid && sid.startsWith('AC') && token) {
-      const client = twilio(sid, token);
-      const msg =
-        `📩 *New Contact Message — Manali Escape*\n\n` +
-        `👤 *Name:* ${name}\n` +
-        `📧 *Email:* ${email}\n` +
-        `🎯 *Interest:* ${interest || 'General Enquiry'}\n\n` +
-        `💬 *Message:*\n${message}`;
-      client.messages.create({
-        body: msg,
-        from: process.env.TWILIO_PHONE_NUMBER,
-        to:   process.env.ADMIN_PHONE
-      }).catch(e => console.warn('WhatsApp notify failed:', e.message));
-    }
-  } catch(e) {
-    console.warn('Contact notify error:', e.message);
-  }
+    const mailResult = await sendContactEmail({
+      name,
+      email,
+      interest,
+      message
+    });
 
-  res.json({ success: true, message: `Thank you, ${name}! We'll get back to you at ${email} within 24 hours.` });
+    console.log('Contact enquiry email sent:', mailResult.messageId);
+
+    // WhatsApp notification is optional and must not block email delivery.
+    try {
+      const sid = process.env.TWILIO_ACCOUNT_SID;
+      const token = process.env.TWILIO_AUTH_TOKEN;
+
+      if (sid && sid.startsWith('AC') && token &&
+          process.env.TWILIO_PHONE_NUMBER && process.env.ADMIN_PHONE) {
+        const twilio = require('twilio');
+        const client = twilio(sid, token);
+
+        const whatsappMessage =
+          `📩 *New Contact Message — Manali Escape*\n\n` +
+          `👤 *Name:* ${name}\n` +
+          `📧 *Email:* ${email}\n` +
+          `🎯 *Interest:* ${interest}\n\n` +
+          `💬 *Message:*\n${message}`;
+
+        client.messages.create({
+          body: whatsappMessage,
+          from: process.env.TWILIO_PHONE_NUMBER,
+          to: process.env.ADMIN_PHONE
+        }).catch(err => console.warn('Contact WhatsApp notification failed:', err.message));
+      }
+    } catch (err) {
+      console.warn('Contact WhatsApp notification error:', err.message);
+    }
+
+    return res.json({
+      success: true,
+      message: `Thank you, ${name}! Your enquiry has been sent successfully.`
+    });
+
+  } catch (err) {
+    console.error('Contact email sending failed:', err.message);
+
+    return res.status(502).json({
+      success: false,
+      message: 'We could not send your enquiry right now. Please try again or contact us by phone.'
+    });
+  }
 };
 
 module.exports = { index, submit };

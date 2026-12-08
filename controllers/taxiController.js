@@ -5,8 +5,8 @@ const index = (req, res) => {
 };
 
 const drivers = [
-  { name: 'Rahul', phone: '+918278840575', type: 'Private', rating: 4.8, note: 'Specialises in Rohtang Pass, Solang Valley & local sightseeing.' },
-  { name: 'Harsh', phone: '+919805130497', type: 'Private', rating: 4.7, note: 'Airport transfers, outstation trips & Manali city tours.' },
+  { name: 'Manali Escape – Primary Contact', phone: '+919805549992', displayPhone: '+91 98055 49992', type: 'Business', note: 'Contact Manali Escape for taxi bookings and travel enquiries.' },
+  { name: 'Manali Escape – Alternate Contact', phone: '+919459312329', displayPhone: '+91 94593 12329', type: 'Business', note: 'Alternate Manali Escape contact for taxi bookings and travel enquiries.' },
 ];
 
 const getAll = (req, res) => res.json({ success: true, data: drivers });

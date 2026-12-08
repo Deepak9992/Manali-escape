@@ -143,6 +143,64 @@ async function sendCustomerEmail(booking) {
   });
 }
 
+
+// ── Contact form email to admin ───────────────────────────────────────────────
+async function sendContactEmail(enquiry) {
+  const t = getTransporter();
+
+  if (!t) {
+    throw new Error('SMTP is not configured');
+  }
+
+  if (!process.env.ADMIN_EMAIL) {
+    throw new Error('ADMIN_EMAIL is not configured');
+  }
+
+  const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+
+  const name = escapeHtml(enquiry.name);
+  const email = escapeHtml(enquiry.email);
+  const interest = escapeHtml(enquiry.interest || 'General Enquiry');
+  const message = escapeHtml(enquiry.message).replace(/\n/g, '<br>');
+
+  return t.sendMail({
+    from: `"Manali Escape Website" <${process.env.SMTP_USER}>`,
+    to: process.env.ADMIN_EMAIL,
+    replyTo: enquiry.email,
+    subject: `New Website Enquiry — ${enquiry.interest || 'General Enquiry'} — ${enquiry.name}`,
+    text:
+      `New enquiry received through Manali Escape website\n\n` +
+      `Name: ${enquiry.name}\n` +
+      `Email: ${enquiry.email}\n` +
+      `Interest: ${enquiry.interest || 'General Enquiry'}\n\n` +
+      `Message:\n${enquiry.message}`,
+    html: `
+      <div style="font-family:Arial,sans-serif;max-width:620px;margin:auto;border:1px solid #ddd;border-radius:10px;overflow:hidden">
+        <div style="background:#102b46;color:white;padding:22px">
+          <h2 style="margin:0">New Website Enquiry</h2>
+          <p style="margin:8px 0 0">Manali Escape</p>
+        </div>
+        <div style="padding:24px;line-height:1.6;color:#222">
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Interest:</strong> ${interest}</p>
+          <hr style="border:0;border-top:1px solid #ddd">
+          <p><strong>Message:</strong></p>
+          <p>${message}</p>
+        </div>
+        <div style="background:#f5f5f5;padding:14px;text-align:center;color:#666;font-size:12px">
+          Manali Escape — Website Contact Form
+        </div>
+      </div>`
+  });
+}
+
 // ── Main dispatcher ───────────────────────────────────────────────────────────
 async function notifyBooking(booking) {
   const results = { waAdmin: null, waCustomer: null, emailAdmin: null, emailCustomer: null, errors: [] };
@@ -171,4 +229,4 @@ async function notifyBooking(booking) {
   return results;
 }
 
-module.exports = { notifyBooking };
+module.exports = { notifyBooking, sendContactEmail };

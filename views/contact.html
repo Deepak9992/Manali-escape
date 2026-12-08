@@ -118,11 +118,11 @@
  <div class="info-items">
  <div class="info-item">
  <div class="info-icon">📍</div>
- <div class="info-text"><h4>Tourism Office</h4><p>Ward No. 4, Village Siyal<br>Post Office Manali, PIN 175131<br>Himachal Pradesh, India</p></div>
+ <div class="info-text"><h4>Tourism Office</h4><p>Shop No. 389, Near Nehru Kund, Bhang, Manali<br>District Kullu, Himachal Pradesh – 175131, India, India</p></div>
  </div>
  <div class="info-item">
  <div class="info-icon">📞</div>
- <div class="info-text"><h4>Phone</h4><p><a href="tel:+919805549992" style="color:var(--orange);text-decoration:none;">+91 98055 49992</a></p></div>
+ <div class="info-text"><h4>Phone</h4><p><a href="tel:+919805549992" style="color:var(--orange);text-decoration:none;">+91 98055 49992</a><br><a href="tel:+919459312329" style="color:var(--orange);text-decoration:none;">+91 94593 12329</a></p></div>
  </div>
  <div class="info-item">
  <div class="info-icon">✉️</div>
@@ -230,8 +230,9 @@
  </form>
  <div class="pf-contact" style="margin-top:24px;">
  <h4>Contact</h4>
- <p>📍 Ward No. 4, Village Siyal<br>Post Office Manali, PIN 175131</p>
+ <p>📍 Shop No. 389, Near Nehru Kund, Bhang, Manali<br>District Kullu, Himachal Pradesh – 175131, India</p>
  <p><a href="tel:+919805549992">📞 +91 98055 49992</a></p>
+ <p><a href="tel:+919459312329">📞 +91 94593 12329</a></p>
  <p><a href="mailto:deepakchauhan628@gmail.com">✉️ deepakchauhan628@gmail.com</a></p>
  <p><a href="https://manaliescape.com">🌐 manaliescape.com</a></p>
  </div>
@@ -249,61 +250,65 @@
  </div>
 </footer>
 
- <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
  <script>
- // EmailJS — fill in your keys from emailjs.com to enable direct email sending
- var EMAILJS_KEY = 'YOUR_EMAILJS_PUBLIC_KEY';
- var EMAILJS_SERVICE = 'YOUR_SERVICE_ID';
- var EMAILJS_TEMPLATE= 'YOUR_TEMPLATE_ID';
- var emailjsReady = EMAILJS_KEY !== 'YOUR_EMAILJS_PUBLIC_KEY';
- if (emailjsReady) emailjs.init(EMAILJS_KEY);
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
 
- document.getElementById('contact-form').addEventListener('submit', function(e) {
- e.preventDefault();
- var btn = e.target.querySelector('.btn-submit');
- btn.textContent = 'Sending...';
- btn.disabled = true;
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
 
- var name = document.getElementById('name').value;
- var email = document.getElementById('email').value;
- var interest = document.getElementById('interest').value || 'General Enquiry';
- var message = document.getElementById('message').value;
- var msgEl = document.getElementById('msg');
+    var btn = form.querySelector('.btn-submit');
+    var msgEl = document.getElementById('msg');
 
- if (emailjsReady) {
- emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
- from_name: name, from_email: email, interest: interest, message: message, to_email: 'deepakchauhan628@gmail.com'
- }).then(function() {
- msgEl.style.display = 'block'; msgEl.className = 'success';
- msgEl.textContent = 'Thank you, ' + name + '! We\'ll reply to ' + email + ' within 24 hours.';
- e.target.reset(); btn.textContent = 'Message Sent ✓';
- }).catch(function() {
- fallbackMailto(name, email, interest, message, btn, msgEl);
- });
- } else {
- // Fallback: send via backend + open mailto
- fetch('/contact', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:name,email:email,interest:interest,message:message}) })
- .then(function(r){ return r.json(); })
- .then(function(data){
- msgEl.style.display = 'block'; msgEl.className = data.success ? 'success' : 'error';
- msgEl.textContent = data.success ? 'Thank you, ' + name + '! We\'ll get back to you at ' + email + ' within 24 hours.' : data.message;
- if (data.success) { e.target.reset(); btn.textContent = 'Message Sent ✓'; }
- else { btn.textContent = 'Send Message →'; btn.disabled = false; }
- }).catch(function(){
- fallbackMailto(name, email, interest, message, btn, msgEl);
- });
- }
- });
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var interest = document.getElementById('interest').value || 'General Enquiry';
+    var message = document.getElementById('message').value.trim();
 
- function fallbackMailto(name, email, interest, message, btn, msgEl) {
- var subject = encodeURIComponent('Enquiry from ' + name + ' — ' + interest);
- var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nInterest: ' + interest + '\n\nMessage:\n' + message);
- window.location.href = 'mailto:deepakchauhan628@gmail.com?subject=' + subject + '&body=' + body;
- msgEl.style.display = 'block'; msgEl.className = 'success';
- msgEl.textContent = 'Opening your email app... If it doesn\'t open, email us at deepakchauhan628@gmail.com';
- btn.textContent = 'Send Message →'; btn.disabled = false;
- }
- </script>
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    msgEl.style.display = 'none';
+
+    try {
+      var response = await fetch('/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          interest: interest,
+          message: message
+        })
+      });
+
+      var data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Unable to send your enquiry.');
+      }
+
+      msgEl.className = 'success';
+      msgEl.textContent = data.message;
+      msgEl.style.display = 'block';
+
+      form.reset();
+      btn.textContent = 'Send Another Message';
+      btn.disabled = false;
+
+    } catch (error) {
+      msgEl.className = 'error';
+      msgEl.textContent =
+        error.message ||
+        'Unable to send your enquiry right now. Please try again or contact us by phone.';
+      msgEl.style.display = 'block';
+
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
  <script src="/chatbox.js"></script>
 <script>
  (function(){

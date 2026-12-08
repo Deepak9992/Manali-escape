@@ -140,7 +140,7 @@
  </form>
  <div class="pf-contact" style="margin-top:24px;">
  <h4>Contact</h4>
- <p>📍 Ward No. 4, Village Siyal<br>Post Office Manali, PIN 175131</p>
+ <p>📍 Shop No. 389, Near Nehru Kund, Bhang, Manali<br>District Kullu, Himachal Pradesh – 175131, India</p>
  <p><a href="tel:+919805549992">📞 +91 98055 49992</a></p>
  <p><a href="mailto:deepakchauhan628@gmail.com">✉️ deepakchauhan628@gmail.com</a></p>
  <p><a href="https://manaliescape.com">🌐 manaliescape.com</a></p>
@@ -164,22 +164,17 @@
  fetch('/api/taxis/all')
  .then(function(r){ return r.json(); })
  .then(function(json){
- var drivers = json.data || [];
- var avatars = ['🧑', '👨'];
- document.getElementById('driver-grid').innerHTML = drivers.map(function(d, i){
- var stars = '';
- for(var s=0;s<5;s++) stars += s < Math.round(d.rating) ? '★' : '☆';
+ var contacts = json.data || [];
+ document.getElementById('driver-grid').innerHTML = contacts.map(function(d){
  var waNum = d.phone.replace(/[^0-9]/g,'');
  return '<div class="driver-card">' +
- '<div class="driver-avatar">' + avatars[i % avatars.length] + '</div>' +
  '<div class="driver-body">' +
  '<div class="driver-name">' + d.name + '</div>' +
- '<div class="driver-phone">📞 ' + d.phone + '</div>' +
- '<div class="stars">' + stars + ' ' + d.rating + '</div>' +
+ '<div class="driver-phone">📞 ' + d.displayPhone + '</div>' +
  '<div class="driver-note">' + d.note + '</div>' +
  '<div class="driver-actions">' +
  '<a class="btn-call" href="tel:' + d.phone + '">📞 Call</a>' +
- '<a class="btn-whatsapp" href="https://wa.me/' + waNum + '?text=Hi%2C+I+need+a+taxi+in+Manali" target="_blank">💬 WhatsApp</a>' +
+ '<a class="btn-whatsapp" href="https://wa.me/' + waNum + '?text=Hello%20Manali%20Escape%2C%20I%20need%20a%20taxi%20in%20Manali" target="_blank" rel="noopener">💬 WhatsApp</a>' +
  '</div>' +
  '</div>' +
  '</div>';
