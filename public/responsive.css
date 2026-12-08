@@ -129,6 +129,9 @@
   .page-hero { margin-top: 70px; }
   .page-hero-content h1 { font-size: 2.2rem !important; }
 
+  /* Blog / article pages */
+  .article h1 { font-size: 1.9rem !important; }
+
   /* Taxi section in booking */
   div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
 
@@ -156,6 +159,7 @@
 
 @media (max-width: 480px) {
   .hero h1, .hero-content h1 { font-size: 1.9rem !important; }
+  .article h1 { font-size: 1.6rem !important; }
   .section-title { font-size: 1.8rem !important; }
   .exp-grid { grid-template-columns: 1fr !important; }
   .footer-grid { grid-template-columns: 1fr !important; }
