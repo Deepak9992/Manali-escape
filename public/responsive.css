@@ -25,7 +25,7 @@
 
 @media (max-width: 900px) {
   /* Show hamburger, hide nav links */
-  .nav-toggle { display: flex; }
+  .nav-toggle { display: flex !important; }
 
   nav ul {
     position: fixed;
@@ -37,11 +37,11 @@
     flex-direction: column;
     gap: 0;
     padding: 16px 0 24px;
-    display: none;
+    display: none !important;
     z-index: 999;
     border-bottom: 1px solid rgba(255,255,255,0.1);
   }
-  nav ul.open { display: flex; }
+  nav ul.open { display: flex !important; }
   nav ul li { width: 100%; }
   nav ul a {
     display: block;
@@ -52,6 +52,32 @@
   }
   nav { padding: 0 20px; height: 70px; }
   nav ul { top: 70px; }
+
+  /* Homepage nav uses .nav-links instead of nav ul */
+  nav.nav { padding: 0; height: 80px; }
+  .nav-links {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background: rgba(15,39,68,0.98);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 16px 0 24px;
+    display: none !important;
+    z-index: 999;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .nav-links.open { display: flex !important; }
+  .nav-links a {
+    display: block;
+    padding: 14px 32px;
+    font-size: 1rem;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
 
   /* Hero */
   .hero h1, .hero-content h1 { font-size: 2.4rem !important; }
@@ -109,6 +135,23 @@
   /* Logo text size */
   .logo span { font-size: 1rem !important; }
   .logo img { height: 56px !important; }
+
+  /* Homepage grids */
+  .cat-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; }
+  .blog-grid { grid-template-columns: 1fr !important; }
+  .about-wrap { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .about-img-wrap { height: 320px !important; }
+
+  /* Homepage hero stats */
+  .hero-stats .hero-stat { min-width: 0; padding: 18px 8px; }
+  .hero-stats .n { font-size: 1.7rem; }
+  .hero-stats .l { font-size: .62rem; letter-spacing: .8px; }
+
+  /* Festivals calendar */
+  .months { grid-template-columns: repeat(3, 1fr) !important; }
+
+  /* About page stats */
+  .stats-row { grid-template-columns: repeat(2, 1fr) !important; }
 }
 
 @media (max-width: 480px) {
@@ -119,6 +162,21 @@
   .gallery-grid { columns: 1 !important; }
   .stats { flex-direction: column; gap: 20px; }
   footer { padding: 40px 20px 24px !important; }
+
+  .cat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .months { grid-template-columns: repeat(2, 1fr) !important; }
+  .popular-grid { grid-template-columns: 1fr !important; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions a { justify-content: center; }
+  .hero-stats { flex-wrap: wrap; }
+  .hero-stats .hero-stat {
+    flex: 1 1 50%;
+    max-width: none;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nl-form { flex-direction: column; max-width: 100%; }
+  .nl-form input, .nl-form button { width: 100%; }
 }
 
 /* ═══════════════════ PREMIUM FOOTER ═══════════════════ */

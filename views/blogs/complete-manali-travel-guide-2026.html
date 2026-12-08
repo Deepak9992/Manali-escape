@@ -95,6 +95,7 @@ nav ul a:hover{color:#fff;background:rgba(255,255,255,0.12);}
 
 /* Layout */
 .layout{max-width:1280px;margin:0 auto;padding:50px 5% 80px;display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start;}
+.layout > *{min-width:0;}
 
 /* Article Meta */
 .article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:36px;}
@@ -244,7 +245,7 @@ nav ul a:hover{color:#fff;background:rgba(255,255,255,0.12);}
 .toc-list a.active{color:var(--orange);font-weight:600;border-left-color:var(--orange);background:#fff;}
 
 /* Adsense placeholder */
-.ad-slot{background:#f9fafb;border:1px dashed #d1d5db;border-radius:8px;padding:20px;text-align:center;color:var(--muted);font-size:0.82rem;margin:36px 0;min-height:100px;display:flex;align-items:center;justify-content:center;}
+.ad-slot{background:#f9fafb;border:1px dashed #d1d5db;border-radius:8px;padding:20px;text-align:center;color:var(--muted);font-size:0.82rem;margin:36px 0;min-height:100px;display:flex;align-items:center;justify-content:center;max-width:100%;overflow:hidden;}
 
 /* Footer */
 footer{background:var(--navy);color:rgba(255,255,255,0.55);padding:36px 5%;text-align:center;}
