@@ -23,3 +23,6 @@ build/
 
 # Originals kept by scripts/optimize-images.js
 backups/
+
+# Pageview counts written by the app
+data/

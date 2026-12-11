@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const routes = require('./routes/index');
+const { record: recordPageview } = require('./services/analyticsService');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -45,6 +46,18 @@ app.get('/ads.txt', (req, res) => {
 app.get('/articles/rohtang-pass-2026', (req, res) => {
   res.sendFile(path.join(__dirname, 'views/articles/rohtang-pass-2026.html'));
 
+});
+
+// Count page views (pages only — no assets, no API calls, no bots, no errors)
+app.use((req, res, next) => {
+  const isPage = req.method === 'GET' &&
+    !req.path.includes('.') &&
+    !req.path.startsWith('/api/') &&
+    !req.path.startsWith('/admin/') &&
+    !/bot|crawl|spider/i.test(req.headers['user-agent'] || '');
+
+  if (isPage) res.on('finish', () => { if (res.statusCode === 200) recordPageview(req); });
+  next();
 });
 
 // Routes

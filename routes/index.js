@@ -58,6 +58,23 @@ router.post('/contact', limitForm, contactController.submit);
 // AI Chat
 router.post('/api/chat', limitChat, chatController.chat);
 
+// ── Visitor stats (private — needs STATS_TOKEN in .env) ───────────────────────
+const { summary } = require('../services/analyticsService');
+
+const statsGuard = (req, res) => {
+  const token = process.env.STATS_TOKEN;
+  if (!token || req.query.token !== token) return notFound(res);
+  return true;
+};
+
+router.get('/admin/stats', (req, res) => {
+  if (statsGuard(req, res)) res.sendFile(path.join(__dirname, '../views/admin-stats.html'));
+});
+
+router.get('/api/stats', (req, res) => {
+  if (statsGuard(req, res)) res.json({ success: true, data: summary() });
+});
+
 // ── Blog API (auto-reads from blogService) ─────────────────────────────────
 const { getLatestBlogs } = require('../services/blogService');
 
