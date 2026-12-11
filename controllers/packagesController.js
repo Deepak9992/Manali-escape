@@ -1,4 +1,5 @@
 const path = require('path');
+const { str, isEmail, isPhone, isDate, today, count: countIn, isBot } = require('../services/validators');
 
 const index = (req, res) => res.sendFile(path.join(__dirname, '../views/packages.html'));
 
@@ -14,15 +15,39 @@ const packages = [
 const getAll = (req, res) => res.json({ success: true, data: packages });
 
 const book = async (req, res) => {
-  const { guestName, guestEmail, guestPhone, packageId, travelDate, travelers } = req.body;
-  if (!guestName || !guestEmail || !packageId || !travelDate) {
+  if (isBot(req.body)) {
+    return res.json({ success: true, bookingId: 'PKG' + Date.now(), total: 0, message: 'Booking received.' });
+  }
+
+  const guestName  = str(req.body.guestName);
+  const guestEmail = str(req.body.guestEmail);
+  const guestPhone = str(req.body.guestPhone);
+  const travelDate = str(req.body.travelDate);
+
+  if (!guestName || !guestEmail || !req.body.packageId || !travelDate) {
     return res.status(400).json({ success: false, message: 'All required fields must be filled.' });
   }
-  const pkg = packages.find(p => p.id === parseInt(packageId));
+  if (guestName.length < 2 || guestName.length > 120) {
+    return res.status(400).json({ success: false, message: 'Please enter your full name (2–120 characters).' });
+  }
+  if (!isEmail(guestEmail)) {
+    return res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
+  }
+  if (guestPhone && !isPhone(guestPhone)) {
+    return res.status(400).json({ success: false, message: 'Please enter a valid phone number.' });
+  }
+  if (!isDate(travelDate)) {
+    return res.status(400).json({ success: false, message: 'Please enter a valid travel date.' });
+  }
+  if (travelDate < today()) {
+    return res.status(400).json({ success: false, message: 'Your travel date cannot be in the past.' });
+  }
+
+  const pkg = packages.find(p => p.id === parseInt(req.body.packageId, 10));
   if (!pkg) return res.status(404).json({ success: false, message: 'Package not found.' });
 
-  const count = parseInt(travelers) || 1;
-  const total = pkg.perPerson ? pkg.price * count : pkg.price;
+  const travelers = countIn(req.body.travelers, 1, 50) || 1;
+  const total = pkg.perPerson ? pkg.price * travelers : pkg.price;
   const bookingId = 'PKG' + Date.now();
 
   console.log(`Package booking: ${bookingId} — ${guestName} for ${pkg.name}`);
@@ -35,7 +60,7 @@ const book = async (req, res) => {
     if (sid && sid.startsWith('AC') && token) {
       const client = twilio(sid, token);
       client.messages.create({
-        body: `🎒 *Package Booking — Manali Escape*\n\nID: ${bookingId}\n👤 ${guestName}\n📧 ${guestEmail}\n📞 ${guestPhone || '—'}\n📦 ${pkg.name}\n⏱ ${pkg.duration}\n📅 Travel Date: ${travelDate}\n👥 Travelers: ${count}\n💰 Total: ₹${total.toLocaleString('en-IN')}`,
+        body: `🎒 *Package Booking — Manali Escape*\n\nID: ${bookingId}\n👤 ${guestName}\n📧 ${guestEmail}\n📞 ${guestPhone || '—'}\n📦 ${pkg.name}\n⏱ ${pkg.duration}\n📅 Travel Date: ${travelDate}\n👥 Travelers: ${travelers}\n💰 Total: ₹${total.toLocaleString('en-IN')}`,
         from: process.env.TWILIO_PHONE_NUMBER,
         to: process.env.ADMIN_PHONE
       }).catch(e => console.warn('WA error:', e.message));

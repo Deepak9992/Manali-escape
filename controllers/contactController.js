@@ -1,5 +1,6 @@
 const path = require('path');
 const { sendContactEmail } = require('../services/notificationService');
+const { isBot } = require('../services/validators');
 
 const index = (req, res) => {
   res.sendFile(path.join(__dirname, '../views/contact.html'));
@@ -7,6 +8,10 @@ const index = (req, res) => {
 
 // POST /contact
 const submit = async (req, res) => {
+  if (isBot(req.body)) {
+    return res.json({ success: true, message: 'Thank you! Your enquiry has been sent successfully.' });
+  }
+
   const name = String(req.body.name || '').trim();
   const email = String(req.body.email || '').trim();
   const interest = String(req.body.interest || 'General Enquiry').trim();

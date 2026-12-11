@@ -208,17 +208,20 @@
 .pf-nl-form{display:flex;flex-direction:column;gap:8px;}
 .pf-nl-form input{padding:11px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:6px;color:#fff;font-size:.88rem;font-family:inherit;outline:none;transition:border-color .2s;}
 .pf-nl-form input::placeholder{color:rgba(255,255,255,.35);}
-.pf-nl-form input:focus{border-color:#e8622a;}
-.pf-nl-form button{padding:11px;background:#e8622a;color:#fff;border:none;border-radius:6px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s;}
-.pf-nl-form button:hover{background:#cf5520;}
+.pf-nl-form input:focus{border-color:#bf4a18;}
+.pf-nl-form button{padding:11px;background:#bf4a18;color:#fff;border:none;border-radius:6px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s;}
+.pf-nl-form button:hover{background:#a33e13;}
 .pf-contact p{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:4px;}
 .pf-contact a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;}
 .pf-contact a:hover{color:#c9a84c;}
 .pf-bar{border-top:1px solid rgba(255,255,255,.06);padding:18px 0;}
-.pf-bar-inner{max-width:1400px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.78rem;color:rgba(255,255,255,.3);}
+.pf-bar-inner{max-width:1400px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.78rem;color:rgba(255,255,255,.6);}
 .pf-bar-links{display:flex;gap:20px;}
-.pf-bar-links a{color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s;}
-.pf-bar-links a:hover{color:rgba(255,255,255,.7);}
+.pf-bar-links a{color:rgba(255,255,255,.6);text-decoration:none;transition:color .2s;}
+.pf-bar-links a:hover{color:#fff;}
+
+/* Honeypot field — hidden from people, visible to form-filling bots */
+.hp-field{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;}
 
 @media(max-width:1024px){
   .pf-inner{grid-template-columns:1fr 1fr;gap:32px;}

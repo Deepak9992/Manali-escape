@@ -8,12 +8,18 @@ Keep responses warm, concise (2-4 sentences), and conversational. Use occasional
 If asked about navigation, mention the relevant page on the website.`;
 
 const chat = async (req, res) => {
-  const { message, history = [] } = req.body;
+  const message = String(req.body.message || '').trim();
   if (!message) return res.status(400).json({ error: 'No message provided' });
+  if (message.length > 1000) return res.status(400).json({ error: 'Message is too long' });
+
+  const history = (Array.isArray(req.body.history) ? req.body.history : [])
+    .filter(turn => turn && (turn.role === 'user' || turn.role === 'assistant'))
+    .map(turn => ({ role: turn.role, content: String(turn.content || '').slice(0, 1000) }))
+    .slice(-6);
 
   const messages = [
     { role: 'system', content: SYSTEM_PROMPT },
-    ...history.slice(-6), // keep last 6 turns for context
+    ...history,
     { role: 'user', content: message }
   ];
 

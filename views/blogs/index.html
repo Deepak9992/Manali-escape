@@ -4,6 +4,8 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Travel Blog – Manali Escape | Himachal Pradesh Travel Guides</title>
+ <link rel="icon" type="image/png" href="/images/logo.png"/>
+ <link rel="apple-touch-icon" href="/images/logo.png"/>
   <meta name="description" content="Expert travel guides, trekking tips, destination reviews and travel stories from Himachal Pradesh. Updated regularly by local travel experts."/>
   <meta name="robots" content="index, follow, max-image-preview:large"/>
   <link rel="canonical" href="https://manaliescape.com/blog"/>
@@ -19,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/responsive.css"/>
   <style>
-    :root{--navy:#0c1f3d;--orange:#e8622a;--gold:#c9a84c;--light:#f8f7f4;--muted:#6b7280;--white:#fff;}
+    :root{--navy:#0c1f3d;--orange:#bf4a18;--gold:#c9a84c;--light:#f8f7f4;--muted:#6b7280;--white:#fff;}
     *{margin:0;padding:0;box-sizing:border-box;}
     html{scroll-behavior:smooth;}
     body{font-family:'Inter',sans-serif;color:#1f2937;background:var(--light);}
@@ -38,7 +40,7 @@
     .blog-hero{margin-top:80px;background:linear-gradient(135deg,var(--navy) 0%,#1a3c5e 100%);padding:64px 5% 56px;text-align:center;position:relative;overflow:hidden;}
     .blog-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=1400&q=60') center/cover;opacity:.12;}
     .blog-hero-content{position:relative;z-index:1;}
-    .blog-hero .eyebrow{display:inline-block;background:rgba(232,98,42,.9);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:16px;}
+    .blog-hero .eyebrow{display:inline-block;background:rgba(191,74,24,.9);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:16px;}
     .blog-hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);color:#fff;margin-bottom:12px;}
     .blog-hero p{color:rgba(255,255,255,.7);font-size:.97rem;max-width:520px;margin:0 auto;}
 
@@ -62,7 +64,7 @@
     .fc-body h2{font-family:'Playfair Display',serif;font-size:1.75rem;color:var(--navy);line-height:1.25;margin-bottom:14px;}
     .fc-body p{font-size:.92rem;color:var(--muted);line-height:1.75;margin-bottom:24px;}
     .fc-read{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;padding:12px 26px;border-radius:8px;font-weight:600;font-size:.88rem;transition:all .25s;}
-    .fc-read:hover{background:#cf5520;gap:12px;}
+    .fc-read:hover{background:#a33e13;gap:12px;}
 
     /* BLOG GRID */
     .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
@@ -74,7 +76,7 @@
     .bc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
     .blog-card:hover .bc-img img{transform:scale(1.07);}
     .bc-cat{position:absolute;top:14px;left:14px;font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;color:#fff;}
-    .cat-guide{background:#e8622a;}
+    .cat-guide{background:#bf4a18;}
     .cat-nature{background:#10b981;}
     .cat-adventure{background:#3b82f6;}
     .cat-update{background:#f59e0b;}
@@ -122,7 +124,7 @@
     <span class="eyebrow">Himalayan Travel Guides</span>
     <h1>Stories from the Mountains</h1>
     <p>Expert guides, real traveller tips, and on-the-ground reports from Himachal Pradesh.</p>
-    <a href="/blog/all-articles" style="display:inline-block;margin-top:16px;color:#fff;background:#e8622a;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;">Read every article on one page →</a>
+    <a href="/blog/all-articles" style="display:inline-block;margin-top:16px;color:#fff;background:#bf4a18;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;">Read every article on one page →</a>
   </div>
 </div>
 
@@ -212,7 +214,7 @@
   </div>
   <div class="pf-bar"><div class="pf-bar-inner">
     <span>© 2026 Manali Escape. All rights reserved.</span>
-    <div class="pf-bar-links"><a href="/privacy-policy">Privacy Policy</a><a href="/about">About Us</a><a href="/contact">Contact</a></div>
+    <div class="pf-bar-links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/about">About Us</a><a href="/contact">Contact</a></div>
   </div></div>
 </footer>
 
@@ -225,7 +227,7 @@
 
 // Category colour map
 var catColors = {
-  'Travel Guide':'#e8622a',
+  'Travel Guide':'#bf4a18',
   'Pass Guide':'#3b82f6',
   'Lakes':'#8b5cf6',
   'Nature':'#10b981',
@@ -236,7 +238,7 @@ var catColors = {
 
 // Render one blog card
 function renderCard(b) {
-  var color = catColors[b.category] || '#e8622a';
+  var color = catColors[b.category] || '#bf4a18';
   var dateStr = b.date ? new Date(b.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '';
   return '<a class="blog-card" href="/blog/'+b.slug+'" data-cat="'+b.category+'">'
     +'<div class="bc-img">'
@@ -281,7 +283,7 @@ function renderCard(b) {
       });
     })
     .catch(function(){
-      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#6b7280;padding:40px;">Failed to load blogs. <a href="/blog" style="color:#e8622a;">Refresh</a></p>';
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#6b7280;padding:40px;">Failed to load blogs. <a href="/blog" style="color:#bf4a18;">Refresh</a></p>';
     });
 })();
 
@@ -298,5 +300,7 @@ document.querySelectorAll('.cat-btn').forEach(function(btn){
 });
 </script>
 <script src="/chatbox.js"></script>
+<script src="/cookie-consent.js" defer></script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>

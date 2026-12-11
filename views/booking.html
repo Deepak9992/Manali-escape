@@ -4,6 +4,9 @@
  <meta charset="UTF-8"/>
  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
  <title>Book a Trip – Manali Escape</title>
+ <meta name="description" content="Book your Himachal Pradesh trip online — pick your dates, travellers and budget, get an instant cost estimate and a booking reference."/>
+ <link rel="icon" type="image/png" href="/images/logo.png"/>
+ <link rel="apple-touch-icon" href="/images/logo.png"/>
  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9341453132646393" crossorigin="anonymous"></script>
  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/>
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -11,7 +14,7 @@
  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"/>
  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap&display=swap" rel="stylesheet"/>
  <style>
- :root{--navy:#0f2744;--orange:#e67e22;--light:#f5f7fa;--muted:#6b7280;--green:#10b981;}
+ :root{--navy:#0f2744;--orange:#bf4a18;--light:#f5f7fa;--muted:#6b7280;--green:#10b981;}
  *{margin:0;padding:0;box-sizing:border-box;}
  body{font-family:'Inter',sans-serif;color:#2c3e50;background:var(--light);}
  nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(15,39,68,0.97);backdrop-filter:blur(10px);padding:0 48px;height:90px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);}
@@ -23,7 +26,7 @@
  .page-hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=1600') center/cover;}
  .page-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,39,68,0.75),rgba(15,39,68,0.5));}
  .page-hero-content{position:relative;z-index:2;text-align:center;color:#fff;}
- .badge{display:inline-block;background:rgba(230,126,34,0.9);color:#fff;padding:5px 16px;border-radius:20px;font-size:0.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+ .badge{display:inline-block;background:rgba(191,74,24,0.9);color:#fff;padding:5px 16px;border-radius:20px;font-size:0.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
  .page-hero-content h1{font-family:'Playfair Display',serif;font-size:3rem;margin-bottom:10px;}
  .page-hero-content p{font-size:1rem;color:rgba(255,255,255,0.8);}
  .main-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1200px;margin:0 auto;padding:50px 40px;}
@@ -32,11 +35,11 @@
  .card-sub{font-size:0.85rem;color:var(--muted);margin-bottom:28px;}
  label{display:block;font-size:0.78rem;font-weight:600;color:var(--navy);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;}
  input,select,textarea{width:100%;padding:11px 14px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:0.9rem;font-family:inherit;color:#2c3e50;transition:border-color .2s;background:#fff;margin-bottom:18px;}
- input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(230,126,34,0.1);}
+ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(191,74,24,0.1);}
  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
  .btn{width:100%;padding:13px;border:none;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;}
  .btn-orange{background:var(--orange);color:#fff;}
- .btn-orange:hover{background:#cf6d17;transform:translateY(-1px);box-shadow:0 6px 20px rgba(230,126,34,0.35);}
+ .btn-orange:hover{background:#cf6d17;transform:translateY(-1px);box-shadow:0 6px 20px rgba(191,74,24,0.35);}
  .btn-navy{background:var(--navy);color:#fff;margin-top:10px;}
  .btn-navy:hover{background:#1a3c5e;}
  #booking-msg,#cost-msg{margin-top:14px;padding:13px 16px;border-radius:8px;display:none;font-size:0.88rem;font-weight:500;}
@@ -110,6 +113,7 @@
  <div class="card-title">Trip Booking</div>
  <div class="card-sub">Fill in your details and we'll confirm your reservation</div>
  <form id="booking-form">
+ <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true"/>
  <div class="row2">
  <div><label>Full Name *</label><input type="text" name="name" placeholder="[Your Name]" required/></div>
  <div><label>Email *</label><input type="email" name="email" placeholder="[your@email.com]" required/></div>
@@ -206,7 +210,7 @@
  <!-- Taxi Contact Section -->
  <div style="max-width:1200px;margin:0 auto;padding:0 40px 60px;">
  <div style="background:#fff;border-radius:18px;padding:36px;box-shadow:0 2px 20px rgba(0,0,0,0.08);">
- <div style="font-size:0.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#e67e22;margin-bottom:8px;">Local Transport</div>
+ <div style="font-size:0.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#bf4a18;margin-bottom:8px;">Local Transport</div>
  <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:#0f2744;margin-bottom:28px;">Book a Taxi with Manali Escape</div>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
  <div style="border:1.5px solid #e5e7eb;border-radius:14px;padding:24px;">
@@ -361,5 +365,17 @@
  });
  })();
  </script>
+<footer>
+ <div class="footer-bottom" style="color:rgba(255,255,255,0.7);">
+ <p style="margin-bottom:8px;">
+ <a href="/privacy-policy" style="color:rgba(255,255,255,0.7);text-decoration:none;">Privacy Policy</a> ·
+ <a href="/terms" style="color:rgba(255,255,255,0.7);text-decoration:none;">Terms &amp; Conditions</a> ·
+ <a href="/contact" style="color:rgba(255,255,255,0.7);text-decoration:none;">Contact</a>
+ </p>
+ <p>© 2026 Manali Escape. All rights reserved.</p>
+ </div>
+</footer>
+<script src="/cookie-consent.js" defer></script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>

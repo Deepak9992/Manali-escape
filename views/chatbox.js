@@ -177,8 +177,8 @@ const ChatBot = (function () {
     var style = document.createElement('style');
     style.textContent = [
       '#cb-fab{position:fixed;bottom:28px;right:28px;z-index:9999;width:58px;height:58px;border-radius:50%;',
-      'background:linear-gradient(135deg,#e67e22,#f39c12);border:none;cursor:pointer;',
-      'box-shadow:0 4px 20px rgba(230,126,34,.5);display:flex;align-items:center;justify-content:center;',
+      'background:linear-gradient(135deg,#a33e13,#bf4a18);border:none;cursor:pointer;',
+      'box-shadow:0 4px 20px rgba(191,74,24,.5);display:flex;align-items:center;justify-content:center;',
       'font-size:1.5rem;transition:transform .2s,box-shadow .2s;}',
       '#cb-fab:hover{transform:scale(1.1);}',
       '#cb-fab.listening{background:linear-gradient(135deg,#e74c3c,#c0392b);animation:cbpulse 1s infinite;}',
@@ -207,9 +207,9 @@ const ChatBot = (function () {
       '@keyframes cbfade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}',
       '.cb-msg.bot{background:#fff;color:#2c3e50;border-radius:4px 14px 14px 14px;',
       'box-shadow:0 1px 4px rgba(0,0,0,.08);align-self:flex-start;}',
-      '.cb-msg.user{background:linear-gradient(135deg,#e67e22,#f39c12);color:#fff;',
+      '.cb-msg.user{background:linear-gradient(135deg,#a33e13,#bf4a18);color:#fff;',
       'border-radius:14px 4px 14px 14px;align-self:flex-end;}',
-      '.cb-name{font-size:.68rem;font-weight:700;color:#e67e22;margin-bottom:4px;}',
+      '.cb-name{font-size:.68rem;font-weight:700;color:#bf4a18;margin-bottom:4px;}',
 
       '#cb-typing{display:none;align-self:flex-start;padding:10px 14px;background:#fff;',
       'border-radius:4px 14px 14px 14px;box-shadow:0 1px 4px rgba(0,0,0,.08);}',
@@ -228,10 +228,10 @@ const ChatBot = (function () {
       'display:flex;gap:8px;align-items:center;}',
       '#cb-input{flex:1;border:1.5px solid #e5e7eb;border-radius:10px;padding:9px 12px;',
       'font-size:.88rem;font-family:inherit;outline:none;transition:border-color .2s;}',
-      '#cb-input:focus{border-color:#e67e22;}',
+      '#cb-input:focus{border-color:#bf4a18;}',
       '#cb-send,#cb-mic{width:36px;height:36px;border-radius:10px;border:none;cursor:pointer;',
       'font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s;}',
-      '#cb-send{background:#e67e22;color:#fff;}#cb-send:hover{background:#cf6d17;}',
+      '#cb-send{background:#bf4a18;color:#fff;}#cb-send:hover{background:#a33e13;}',
       '#cb-mic{background:#0f2744;color:#fff;}#cb-mic:hover{background:#1a3c5e;}',
       '#cb-mic.active{background:#e74c3c;animation:cbpulse 1s infinite;}'
     ].join('');

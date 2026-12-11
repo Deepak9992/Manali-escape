@@ -20,3 +20,6 @@ Thumbs.db
 # Build output
 dist/
 build/
+
+# Originals kept by scripts/optimize-images.js
+backups/

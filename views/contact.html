@@ -4,6 +4,9 @@
  <meta charset="UTF-8"/>
  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
  <title>Contact – Manali Escape</title>
+ <meta name="description" content="Talk to Manali Escape — call, WhatsApp or email our Manali team to plan your Himachal Pradesh trip. We reply within 24 hours."/>
+ <link rel="icon" type="image/png" href="/images/logo.png"/>
+ <link rel="apple-touch-icon" href="/images/logo.png"/>
  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9341453132646393" crossorigin="anonymous"></script>
  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/>
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -11,7 +14,7 @@
  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"/>
  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap&display=swap" rel="stylesheet"/>
  <style>
- :root { --navy:#0f2744; --orange:#e67e22; --light:#f5f7fa; --muted:#6b7280; }
+ :root { --navy:#0f2744; --orange:#bf4a18; --light:#f5f7fa; --muted:#6b7280; }
  * { margin:0; padding:0; box-sizing:border-box; }
  body { font-family:'Inter',sans-serif; color:#2c3e50; }
  nav { position:fixed; top:0; width:100%; z-index:1000; background:rgba(15,39,68,0.95); backdrop-filter:blur(10px); padding:0 48px; height:90px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.08); }
@@ -24,7 +27,7 @@
  .page-hero-bg { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=1600') center/cover; }
  .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(15,39,68,0.75), rgba(15,39,68,0.5)); }
  .page-hero-content { position:relative; z-index:2; text-align:center; color:#fff; }
- .badge { display:inline-block; background:rgba(230,126,34,0.9); color:#fff; padding:5px 16px; border-radius:20px; font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
+ .badge { display:inline-block; background:rgba(191,74,24,0.9); color:#fff; padding:5px 16px; border-radius:20px; font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
  .page-hero-content h1 { font-family:'Playfair Display',serif; font-size:3.2rem; margin-bottom:12px; }
  .page-hero-content p { font-size:1rem; color:rgba(255,255,255,0.8); }
 
@@ -34,7 +37,7 @@
  .contact-info p { font-size:0.92rem; color:var(--muted); line-height:1.8; margin-bottom:36px; }
  .info-items { display:flex; flex-direction:column; gap:20px; }
  .info-item { display:flex; gap:16px; align-items:flex-start; }
- .info-icon { width:44px; height:44px; background:rgba(230,126,34,0.1); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+ .info-icon { width:44px; height:44px; background:rgba(191,74,24,0.1); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
  .info-text h4 { font-size:0.88rem; font-weight:600; color:var(--navy); margin-bottom:2px; }
  .info-text p { font-size:0.84rem; color:var(--muted); }
 
@@ -50,10 +53,10 @@
  .form-group { margin-bottom:20px; }
  label { display:block; font-size:0.82rem; font-weight:600; color:var(--navy); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; }
  input, textarea, select { width:100%; padding:12px 16px; border:1.5px solid #e5e7eb; border-radius:8px; font-size:0.92rem; font-family:inherit; color:#2c3e50; transition:border-color .2s; background:#fff; }
- input:focus, textarea:focus, select:focus { outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(230,126,34,0.1); }
+ input:focus, textarea:focus, select:focus { outline:none; border-color:var(--orange); box-shadow:0 0 0 3px rgba(191,74,24,0.1); }
  textarea { height:130px; resize:vertical; }
  .btn-submit { width:100%; background:var(--orange); color:#fff; border:none; padding:14px; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer; transition:all .2s; font-family:inherit; }
- .btn-submit:hover { background:#cf6d17; transform:translateY(-1px); box-shadow:0 6px 20px rgba(230,126,34,0.35); }
+ .btn-submit:hover { background:#cf6d17; transform:translateY(-1px); box-shadow:0 6px 20px rgba(191,74,24,0.35); }
  .btn-submit:active { transform:translateY(0); }
  #msg { margin-top:16px; padding:14px 18px; border-radius:8px; display:none; font-size:0.9rem; font-weight:500; }
  .success { background:#d1fae5; color:#065f46; border:1px solid #a7f3d0; }
@@ -149,6 +152,7 @@
  <h2>Send a Message</h2>
  <p class="sub">Fill in the form and we'll get back to you within 24 hours.</p>
  <form id="contact-form">
+ <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true"/>
  <div class="form-row">
  <div class="form-group">
  <label for="name">Your Name</label>
@@ -241,7 +245,7 @@
  <div class="pf-bar-inner">
  <span>© 2026 Manali Escape. All rights reserved.</span>
  <div class="pf-bar-links">
- <a href="/privacy-policy">Privacy Policy</a>
+ <a href="/privacy-policy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a>
  <a href="/about">About Us</a>
  <a href="/contact">Contact</a>
  </div>
@@ -277,7 +281,8 @@
           name: name,
           email: email,
           interest: interest,
-          message: message
+          message: message,
+          website: form.querySelector('[name="website"]').value
         })
       });
 
@@ -326,5 +331,7 @@
  });
  })();
  </script>
+<script src="/cookie-consent.js" defer></script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>

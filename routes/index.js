@@ -1,6 +1,7 @@
 const express = require('express');
 const path    = require('path');
 const router  = express.Router();
+const rateLimit = require('../middleware/rateLimit');
 
 const homeController         = require('../controllers/homeController');
 const destinationsController = require('../controllers/destinationsController');
@@ -16,6 +17,10 @@ const packagesController     = require('../controllers/packagesController');
 const galleryController      = require('../controllers/galleryController');
 
 const staticPage = (file) => (req, res) => res.sendFile(path.join(__dirname, '../views', file));
+const notFound  = (res) => res.status(404).sendFile(path.join(__dirname, '../views/404.html'));
+
+const limitForm = rateLimit(6);
+const limitChat = rateLimit(40);
 
 // Pages
 router.get('/',               homeController.index);
@@ -30,28 +35,28 @@ router.get('/packages',       packagesController.index);
 router.get('/gallery',        galleryController.index);
 router.get('/about',          staticPage('about.html'));
 router.get('/privacy-policy', staticPage('privacy-policy.html'));
+router.get('/terms',          staticPage('terms.html'));
 
 // Data APIs
 router.get('/api/destinations',   destinationsController.getAll);
 router.get('/api/adventure',      adventureController.getAll);
 router.get('/api/festivals',      festivalsController.getAll);
 router.get('/api/hotels',         hotelController.getAll);
-router.post('/api/hotels/book',   hotelController.book);
+router.post('/api/hotels/book',   limitForm, hotelController.book);
 router.get('/api/packages',       packagesController.getAll);
-router.post('/api/packages/book', packagesController.book);
+router.post('/api/packages/book', limitForm, packagesController.book);
 
-// Booking APIs
-router.post('/api/book',     bookingController.create);
-router.get('/api/bookings',  bookingController.getAll);
+// Booking API
+router.post('/api/book', limitForm, bookingController.create);
 
 // Cost estimate API
-router.post('/api/cost-estimate', costController.estimate);
+router.post('/api/cost-estimate', rateLimit(30), costController.estimate);
 
 // Contact form
-router.post('/contact', contactController.submit);
+router.post('/contact', limitForm, contactController.submit);
 
 // AI Chat
-router.post('/api/chat', chatController.chat);
+router.post('/api/chat', limitChat, chatController.chat);
 
 // ── Blog API (auto-reads from blogService) ─────────────────────────────────
 const { getLatestBlogs } = require('../services/blogService');
@@ -71,7 +76,7 @@ router.get('/blog/:slug', (req, res) => {
   const slug = req.params.slug.replace(/[^a-zA-Z0-9-_]/g, '');
   const filePath = path.join(__dirname, '../views/blogs', `${slug}.html`);
   res.sendFile(filePath, (err) => {
-    if (err) res.status(404).send('<h1>Blog post not found</h1><a href="/blog">← Back to Blog</a>');
+    if (err) notFound(res);
   });
 });
 
